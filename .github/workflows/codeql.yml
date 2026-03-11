@@ -19,12 +19,12 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v4.3.1
       with:
         fetch-depth: 0
 
     - name: TruffleHog Secret Scan
-      uses: trufflesecurity/trufflehog@v3
+      uses: trufflesecurity/trufflehog@v3.93.8
       with:
         path: ./
         base: ${{ github.event.repository.default_branch }}
@@ -35,15 +35,14 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      security-events: write
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v4.3.1
 
     - name: Install shellcheck
       run: sudo apt-get install -y shellcheck
 
     - name: Run shellcheck
       run: |
-        find . -name "*.sh" -not -path "./.git/*" | xargs shellcheck --severity=warning || true
+        find . -name "*.sh" -not -path "./.git/*" | xargs -r shellcheck --severity=warning
